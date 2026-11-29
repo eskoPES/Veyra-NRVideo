@@ -917,6 +917,20 @@ Window {
             veyra.ps5Input?.selectPlatform(root.xboxMappingSource)
     }
 
+    // Close the controller panel once keyboard and mouse are captured. While it
+    // stays docked, the video area shrinks by the panel width and a second
+    // top-level window sits beside (or, in narrow windows, over) the swapchain,
+    // which costs frame generation its pacing. Ctrl+Alt+F1 reopens it.
+    Connections {
+        target: veyra.ps5Input
+        ignoreUnknownSignals: true
+        function onStateChanged() {
+            const input = veyra.ps5Input
+            if (input && (input.ps5Captured || input.xboxCaptured) && controllerPanel.opened)
+                controllerPanel.dismiss()
+        }
+    }
+
     // Windows hands focus back to the player after clicking a native tool
     // window. The bridge still verifies foreground ownership before capture.
     Timer {
