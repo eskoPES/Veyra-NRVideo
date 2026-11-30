@@ -48569,6 +48569,18 @@
    "de": "; siehe Protokoll für Details",
    "pt-BR": "; ver o log para mais detalhes",
    "ru": "; см. журнал для деталей"
+  },
+  {
+   "zh": "自定义 DLSS NR · nr-custom",
+   "src": "qml/Veyra/NrLayerEditor.qml",
+   "zh-TW": "自訂 DLSS NR · nr-custom",
+   "en": "Custom DLSS NR · nr-custom"
+  },
+  {
+   "zh": "将自己的 nvngx_dlssnr.dll 放入 runtime_local\\nvidia\\nr-custom 后重启",
+   "src": "src/ui/bridge/Hardware.cpp",
+   "zh-TW": "將自己的 nvngx_dlssnr.dll 放入 runtime_local\\nvidia\\nr-custom 後重新啟動",
+   "en": "Put your own nvngx_dlssnr.dll in runtime_local\\nvidia\\nr-custom and restart"
   }
  ]
 }

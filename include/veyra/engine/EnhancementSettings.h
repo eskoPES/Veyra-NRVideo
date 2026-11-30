@@ -162,11 +162,13 @@ constexpr std::wstring_view captureAudioIngressName(CaptureAudioIngress mode) {
     return L"自动（优先 PCM，必要时位流解码）";
 }
 // Keep retired 0/1 IDs decodable; new builds migrate them to the SF slot.
-// 3 remains the explicitly selected NVIDIA original, 4 the AMD backend.
-enum class NrRuntime { Original = 0, Community = 1, Ampere = 2, NvidiaOriginal = 3, LmxxfAmd = 4 };
+// 3 remains the explicitly selected NVIDIA original, 4 the AMD backend,
+// 5 a user-supplied nvngx_dlssnr.dll in nr-custom (any NVIDIA RTX).
+enum class NrRuntime { Original = 0, Community = 1, Ampere = 2, NvidiaOriginal = 3, LmxxfAmd = 4, Custom = 5 };
 constexpr bool validNrRuntime(NrRuntime runtime) {
     return runtime == NrRuntime::Original || runtime == NrRuntime::Community ||
-           runtime == NrRuntime::Ampere || runtime == NrRuntime::NvidiaOriginal || runtime == NrRuntime::LmxxfAmd;
+           runtime == NrRuntime::Ampere || runtime == NrRuntime::NvidiaOriginal || runtime == NrRuntime::LmxxfAmd ||
+           runtime == NrRuntime::Custom;
 }
 // Lecram and the older RTX40 community DLL are no longer packaged. Explicit
 // NVIDIA-original and AMD choices survive migration; no DLL hash loading lock.
@@ -180,6 +182,7 @@ constexpr std::string_view nrRuntimeName(NrRuntime runtime) {
     case NrRuntime::Ampere:return "community-SF-RTX20-RTX50";
     case NrRuntime::NvidiaOriginal:return "NVIDIA-original-RTX50-310.8.0";
     case NrRuntime::LmxxfAmd:return "AMD-NR-auto"; // persisted legacy ID4, RX7000/9000 providers route by actual adapter
+    case NrRuntime::Custom:return "user-custom-nr";
     }
     return "unknown";
 }
