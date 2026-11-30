@@ -2121,11 +2121,12 @@ bool EnhanceGraph::initNgxFeatures(const std::atomic<bool>* rdna3StartupCancel)
     auto nrDirectory=std::filesystem::path(desc_.runtimeAbsPath);
     if(selectedNr==engine::NrRuntime::Ampere)nrDirectory/=L"nr-ampere";
     if(selectedNr==engine::NrRuntime::NvidiaOriginal)nrDirectory/=L"nr-original";
+    if(selectedNr==engine::NrRuntime::Custom)nrDirectory/=L"nr-custom";
     veyra::log::info("nr-runtime",std::format("selected={} requestedId={} path={}",engine::nrRuntimeName(selectedNr),int(desc_.nrRuntime),nrDirectory.string()));
     nrAdapter_ = std::make_unique<ngx::DlssNrRuntimeAdapter>();
     if (!nrAdapter_->load(nrDirectory.wstring(), st) ||
         !nrAdapter_->installCallerCompatibility(st) ||
-        (selectedNr==engine::NrRuntime::Ampere && !nrAdapter_->installAmpereCompatibility(context_.device(), st)) ||
+        ((selectedNr==engine::NrRuntime::Ampere||selectedNr==engine::NrRuntime::Custom) && !nrAdapter_->installAmpereCompatibility(context_.device(), st)) ||
         !nrAdapter_->snippetInitExt(context_.device(), nrDirectory.c_str(), nrResult_, nrSeh_) ||
         nrResult_ != static_cast<uint64_t>(NVSDK_NGX_Result_Success)) {
         veyra::log::error("graph", std::format("NR snippet init failed 0x{:X}", nrResult_));

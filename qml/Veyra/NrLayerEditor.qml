@@ -119,8 +119,9 @@ ColumnLayout {
             objectName: "nr-runtime"
             value: editor.layerData.runtime === 4 ? editor.amdRuntimeLabel
                    : editor.layerData.runtime === 3 ? qsTr("RTX 50 · NVIDIA 原版")
+                   : editor.layerData.runtime === 5 ? qsTr("自定义 DLSS NR · nr-custom")
                    : "RTX 20–50 · SF 310.9.16"
-            options: veyra.nrRuntimeChoices || [{id:"2",label:"RTX 20–50 · SF 310.9.16"},{id:"3",label:qsTr("RTX 50 · NVIDIA 原版")},{id:"4",label:qsTr("RX 7000 / 9000 · AMD NR（实验）")}]
+            options: veyra.nrRuntimeChoices || [{id:"2",label:"RTX 20–50 · SF 310.9.16"},{id:"3",label:qsTr("RTX 50 · NVIDIA 原版")},{id:"5",label:qsTr("自定义 DLSS NR · nr-custom")},{id:"4",label:qsTr("RX 7000 / 9000 · AMD NR（实验）")}]
             onPicked: id => editor.edited(editor.layerData.index, "runtime", Number(id))
         }
     }

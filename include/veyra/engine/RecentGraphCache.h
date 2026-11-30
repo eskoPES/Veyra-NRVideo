@@ -35,6 +35,7 @@ public:
         auto module=std::filesystem::path(desc.runtimeAbsPath);
         if(currentNrRuntime(desc.nrRuntime)==NrRuntime::Ampere)module/=L"nr-ampere";
         else if(currentNrRuntime(desc.nrRuntime)==NrRuntime::NvidiaOriginal)module/=L"nr-original";
+        else if(currentNrRuntime(desc.nrRuntime)==NrRuntime::Custom)module/=L"nr-custom";
         module/=L"nvngx_dlssnr.dll";std::error_code error;
         result.nrFileBytes=std::filesystem::file_size(module,error);
         if(error)result.nrFileBytes=0;
