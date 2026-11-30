@@ -49,8 +49,9 @@ jobs:
           git -C C:\chiaki-src worktree add --detach C:\chiaki-stage $pin
           git -C C:\chiaki-stage submodule update --init --recursive --depth 1
           foreach ($p in Get-Content scripts/remoteplay/verify-chiaki-stage.py | Select-String -Pattern '"(000\d-[^"]+\.patch)"' -AllMatches | ForEach-Object { $_.Matches.Groups[1].Value }) {
-            git -C C:\chiaki-stage apply --check "scripts/remoteplay/patches/$p"
-            git -C C:\chiaki-stage apply "scripts/remoteplay/patches/$p"
+            $patch = Join-Path $PWD "scripts/remoteplay/patches/$p"
+            git -C C:\chiaki-stage apply --check $patch
+            git -C C:\chiaki-stage apply $patch
             Write-Host "applied $p"
           }
           python scripts/remoteplay/verify-chiaki-stage.py --stage C:\chiaki-stage --clean C:\chiaki-src
